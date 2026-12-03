@@ -1,0 +1,48 @@
+# QMIX — value factorisation over the two partners of a team. See docs/QMIX.md.
+# Same budget, environment, network sizes and evaluation as configs/ippo.yaml.
+# Default opponent setup: self-play with ONE shared team learner that plays
+# both teams (team-relative inputs make the teams symmetric). The opponent
+# team is never part of the mixer.
+algo: qmix
+run_name: qmix_shared_selfplay
+seed: 0
+device: cpu
+torch_threads: 2
+total_decisions: 2000000
+decisions_per_update: 2048
+env:
+  episode_mode: round
+  reward_scale: 5.0
+  num_envs: 32
+model:
+  hidden: 256
+  layers: 2
+  candidate_hidden: 128
+qmix:
+  mixer: qmix
+  mixer_embed_dim: 32
+  hypernet_hidden: 64
+  learning_rate: 0.00025
+  gamma: 0.99
+  buffer_size: 30000
+  batch_size: 128
+  learning_starts: 3000
+  replay_ratio: 8.0
+  target_update_every: 250
+  tau: 1.0
+  epsilon_start: 1.0
+  epsilon_end: 0.05
+  epsilon_fraction: 0.4
+  max_grad_norm: 10.0
+  double_q: true
+seats:
+  sharing: shared
+  opponent_mix: {self: 1.0}
+eval:
+  every_updates: 100
+  deals: 50
+  opponents: [random, greedy]
+  best_metric: greedy
+checkpoint:
+  every_updates: 100
+  keep_last: 1

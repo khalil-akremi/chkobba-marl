@@ -1,0 +1,12 @@
+# MAPPO smoke test: shared actor + centralised critic on the seat-relative global state.
+algo: mappo
+run_name: mappo_smoke
+seed: 0
+total_decisions: 4096
+decisions_per_update: 1024
+env: {num_envs: 4}
+model: {hidden: 64, layers: 1, candidate_hidden: 32}
+ppo: {update_epochs: 2, minibatch_size: 256, value_norm: true}
+seats: {sharing: shared, opponent_mix: {self: 1.0}}
+eval: {every_updates: 2, deals: 3, opponents: [random, greedy]}
+checkpoint: {every_updates: 2, keep_last: 2}

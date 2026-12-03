@@ -1,0 +1,132 @@
+.card {
+  --w: var(--card-w);
+  position: relative;
+  flex: none;
+  width: var(--w);
+  height: calc(var(--w) * 1.48);
+  border-radius: calc(var(--w) * 0.1);
+  background: #f6f7f3;
+  color: var(--suit-dark);
+  box-shadow:
+    inset 0 0 0 1px rgba(13, 36, 64, 0.12),
+    inset 0 0 0 calc(var(--w) * 0.055) #f6f7f3,
+    inset 0 0 0 calc(var(--w) * 0.055 + 1px) rgba(13, 36, 64, 0.14),
+    0 1px 0 rgba(0, 0, 0, 0.25),
+    0 6px 14px -6px rgba(0, 0, 0, 0.55);
+  user-select: none;
+}
+
+.card[data-size="s"] {
+  --w: calc(var(--card-w) * 0.62);
+}
+
+.card[data-size="l"] {
+  --w: calc(var(--card-w) * 1.2);
+}
+
+.card[data-red] {
+  color: var(--harissa);
+}
+
+.card[data-back] {
+  background-color: var(--tile-deep);
+  background-size: calc(var(--w) * 0.34);
+  background-position: center;
+  box-shadow:
+    inset 0 0 0 calc(var(--w) * 0.06) #f6f7f3,
+    inset 0 0 0 calc(var(--w) * 0.06 + 1px) rgba(13, 36, 64, 0.4),
+    0 1px 0 rgba(0, 0, 0, 0.25),
+    0 6px 14px -6px rgba(0, 0, 0, 0.55);
+}
+
+.card[data-highlight="chosen"] {
+  outline: 3px solid var(--team-0);
+  outline-offset: 2px;
+}
+
+.card[data-highlight="captured"] {
+  outline: 2px dashed var(--lime);
+  outline-offset: 2px;
+}
+
+.card[data-highlight="playable"] {
+  transform: translateY(-4px);
+}
+
+.corner {
+  position: absolute;
+  top: calc(var(--w) * 0.1);
+  left: calc(var(--w) * 0.11);
+  display: grid;
+  justify-items: center;
+  line-height: 0.95;
+}
+
+.cornerFlip {
+  top: auto;
+  left: auto;
+  bottom: calc(var(--w) * 0.1);
+  right: calc(var(--w) * 0.11);
+  transform: rotate(180deg);
+}
+
+.rank {
+  font-family: var(--font-print);
+  font-size: calc(var(--w) * 0.3);
+}
+
+.cornerSuit {
+  font-size: calc(var(--w) * 0.19);
+}
+
+.center {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: calc(var(--w) * 0.52);
+  line-height: 1;
+}
+
+.center[data-court] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--w) * 0.02);
+}
+
+.courtGlyph {
+  font-family: var(--font-print);
+  font-size: calc(var(--w) * 0.5);
+  line-height: 0.9;
+}
+
+.courtSuit {
+  font-size: calc(var(--w) * 0.24);
+}
+
+.card[data-size="s"] .cornerFlip,
+.card[data-size="s"] .cornerSuit {
+  display: none;
+}
+
+.card[data-size="s"] .rank {
+  font-size: calc(var(--w) * 0.36);
+}
+
+.inline {
+  display: inline-block;
+  padding: 0 0.3em;
+  border-radius: 3px;
+  background: #f6f7f3;
+  color: var(--suit-dark);
+  font-weight: 500;
+  font-size: 0.92em;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.inline[data-red] {
+  color: var(--harissa);
+}

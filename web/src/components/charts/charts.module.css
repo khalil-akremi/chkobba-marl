@@ -1,0 +1,158 @@
+.wrap {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.wrap svg {
+  display: block;
+  overflow: visible;
+}
+
+.grid {
+  stroke: rgba(238, 242, 244, 0.08);
+  stroke-width: 1;
+}
+
+.tick {
+  fill: var(--text-faint);
+  font-size: 11px;
+}
+
+.refLine {
+  stroke: var(--baseline-ref);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+  opacity: 0.8;
+}
+
+.refLabel {
+  fill: var(--text-muted);
+  font-size: 11px;
+}
+
+.rowLabel {
+  fill: var(--text);
+  font-size: 13px;
+}
+
+.rowValue {
+  fill: var(--lime);
+  font-size: 13px;
+}
+
+.rowValueSub {
+  fill: var(--text-faint);
+  font-size: 11px;
+}
+
+.noData {
+  fill: var(--text-faint);
+  font-size: 12px;
+  font-style: italic;
+}
+
+.noDataBlock {
+  color: var(--text-faint);
+  font-size: var(--step--1);
+}
+
+.whisker {
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: 0.55;
+}
+
+.dot {
+  stroke: var(--ink-raised);
+  stroke-width: 2;
+}
+
+.hit {
+  fill: transparent;
+  cursor: pointer;
+}
+
+.meanTick {
+  stroke-width: 2;
+  opacity: 0.9;
+}
+
+.line {
+  fill: none;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.endDot {
+  stroke: var(--ink-raised);
+  stroke-width: 2;
+}
+
+.endLabel {
+  fill: var(--text-muted);
+  font-size: 11px;
+}
+
+.crosshair {
+  stroke: var(--text-faint);
+  stroke-width: 1;
+}
+
+.tooltip {
+  position: absolute;
+  z-index: 2;
+  min-width: 11rem;
+  max-width: 16rem;
+  padding: 0.5rem 0.65rem;
+  border-radius: var(--radius-m);
+  background: var(--ink-sunken);
+  border: 1px solid var(--line);
+  box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.8);
+  font-size: 12px;
+  color: var(--text);
+  pointer-events: none;
+}
+
+.tooltip p {
+  margin: 0;
+}
+
+.tooltipTitle {
+  color: var(--lime);
+  font-weight: 500;
+  margin-bottom: 0.2rem !important;
+}
+
+.multiples {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1rem 1.5rem;
+}
+
+.panel {
+  margin: 0;
+  min-width: 0;
+}
+
+.panelTitle {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.3rem;
+  color: var(--lime);
+  font-size: var(--step--1);
+  font-weight: 500;
+}
+
+.panelSub {
+  color: var(--text-faint);
+  font-weight: 400;
+}
+
+.swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}

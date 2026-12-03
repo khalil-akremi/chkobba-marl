@@ -1,12 +1,11 @@
 
-import random
-
 from agents.base_agent import BaseAgent
 from agents.observation import Observation
 from game.action import Action
 
 
 class RandomAgent(BaseAgent):
+    """Uniformly random legal action."""
 
     def __init__(
         self,
@@ -16,26 +15,15 @@ class RandomAgent(BaseAgent):
 
         super().__init__(
             agent_id=agent_id,
-            name="RandomAgent"
+            name="RandomAgent",
+            seed=seed
         )
-
-        self.rng = random.Random(seed)
 
     def select_action(
         self,
         observation: Observation
     ) -> Action:
 
-        if observation.player_id != self.agent_id:
-            raise ValueError(
-                "Observation belongs to another agent"
-            )
+        self._check_observation(observation)
 
-        legal_actions = observation.legal_actions
-
-        if not legal_actions:
-            raise ValueError(
-                "No legal actions available"
-            )
-
-        return self.rng.choice(legal_actions)
+        return self.rng.choice(observation.legal_actions)

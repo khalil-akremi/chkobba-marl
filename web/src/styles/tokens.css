@@ -1,0 +1,69 @@
+/*
+ * Design tokens. Palette from the game's setting: Tunisian blue-and-white
+ * (the deep blue of medina doors, lime-washed walls), saffron and sea
+ * turquoise for the two teams, harissa red for red suits. See docs/FRONTEND.md.
+ */
+:root {
+  /* surfaces */
+  --ink: #0d2440;          /* page background: medina-door blue */
+  --ink-raised: #132f4f;   /* panels; also the chart surface the palette was validated on */
+  --ink-sunken: #0a1d34;
+  --line: #24476f;         /* hairlines on dark */
+  --tile: #1d5a9e;         /* table tiles */
+  --tile-deep: #154a85;
+
+  /* text */
+  --lime: #eef2f4;         /* lime-wash white: primary text, card faces */
+  --text: #e3eaf1;
+  --text-muted: #9fb3c8;
+  --text-faint: #6f88a3;
+
+  /* identity */
+  --team-0: #e8b23a;       /* saffron: seats 0 & 2 */
+  --team-0-soft: rgba(232, 178, 58, 0.16);
+  --team-1: #3cc2b4;       /* sea turquoise: seats 1 & 3 */
+  --team-1-soft: rgba(60, 194, 180, 0.16);
+  --harissa: #c7402d;      /* red suits, errors */
+  --suit-dark: #18314f;    /* clubs & spades print */
+
+  /* algorithm series: validated (adjacent pairs, dark, on --ink-raised) */
+  --algo-ippo: #4c9bef;
+  --algo-mappo: #e76624;
+  --algo-mappo-indep: #00a888;
+  --algo-dqn: #d28e05;
+  --algo-qmix: #e24d8b;
+  --baseline-ref: #8fa3b8;
+
+  /* status (always paired with text) */
+  --ok: #4fbf7a;
+  --warn: #e0a43a;
+  --bad: #e5644f;
+
+  /* type */
+  --font-ui: "Readex Pro Variable", "Segoe UI", system-ui, sans-serif;
+  --font-print: "DM Serif Display", Georgia, serif;
+  --step--1: 0.8125rem;
+  --step-0: 0.9375rem;
+  --step-1: 1.125rem;
+  --step-2: 1.5rem;
+  --step-3: 2.25rem;
+  --step-4: 3.25rem;
+
+  /* geometry */
+  --radius-s: 4px;
+  --radius-m: 8px;
+  --radius-l: 18px;
+  --gap: 1rem;
+  --card-w: 64px;
+  --card-h: calc(var(--card-w) * 1.48);
+
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (max-width: 720px) {
+  :root {
+    --card-w: 44px;
+    --step-3: 1.75rem;
+    --step-4: 2.25rem;
+  }
+}

@@ -1,0 +1,6 @@
+[tool.pytest.ini_options]
+# Put the repository root first on sys.path so `pytest` (not only
+# `python -m pytest`) imports this project's `game` package even when
+# PYTHONPATH contains another package with the same name.
+pythonpath = ["."]
+testpaths = ["tests"]

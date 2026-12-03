@@ -1,0 +1,266 @@
+/* ---------- buttons ---------- */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 2.25rem;
+  padding: 0.4rem 0.95rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
+  background: var(--ink-raised);
+  color: var(--text);
+  font-size: var(--step-0);
+  font-weight: 450;
+  cursor: pointer;
+  transition: background 120ms, border-color 120ms, color 120ms;
+  white-space: nowrap;
+}
+
+.button:hover:not(:disabled) {
+  border-color: var(--text-faint);
+  background: #183a60;
+}
+
+.button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.primary {
+  background: var(--team-0);
+  border-color: var(--team-0);
+  color: #2a1c00;
+  font-weight: 550;
+}
+
+.primary:hover:not(:disabled) {
+  background: #f2c25a;
+  border-color: #f2c25a;
+}
+
+.quiet {
+  background: transparent;
+  border-color: transparent;
+  color: var(--text-muted);
+}
+
+.quiet:hover:not(:disabled) {
+  background: var(--ink-raised);
+  color: var(--text);
+}
+
+.danger:hover:not(:disabled) {
+  border-color: var(--bad);
+  color: var(--bad);
+}
+
+.small {
+  min-height: 1.9rem;
+  padding: 0.2rem 0.65rem;
+  font-size: var(--step--1);
+}
+
+.icon {
+  width: 1em;
+  height: 1em;
+  flex: none;
+}
+
+/* ---------- segmented control ---------- */
+.segmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  padding: 3px;
+  gap: 2px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
+  background: var(--ink-sunken);
+}
+
+.segment {
+  border: 0;
+  border-radius: 6px;
+  padding: 0.3rem 0.7rem;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: var(--step--1);
+  cursor: pointer;
+}
+
+.segment:hover:not(:disabled) {
+  color: var(--text);
+}
+
+.segment[aria-pressed="true"] {
+  background: var(--ink-raised);
+  color: var(--lime);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.segment:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ---------- panel ---------- */
+.panel {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  background: var(--ink-raised);
+  padding: 1rem 1.1rem 1.1rem;
+  min-width: 0;
+}
+
+.panelHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.panelHint {
+  color: var(--text-faint);
+  font-size: var(--step--1);
+}
+
+/* ---------- form fields ---------- */
+.field {
+  display: grid;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.fieldLabel {
+  font-size: var(--step--1);
+  color: var(--text-muted);
+}
+
+.input,
+.select {
+  width: 100%;
+  min-height: 2.25rem;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
+  background: var(--ink-sunken);
+  color: var(--text);
+}
+
+.select {
+  appearance: none;
+  padding-right: 2rem;
+  background-image: linear-gradient(45deg, transparent 50%, var(--text-muted) 50%),
+    linear-gradient(135deg, var(--text-muted) 50%, transparent 50%);
+  background-position: calc(100% - 15px) 50%, calc(100% - 10px) 50%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+}
+
+.input:focus,
+.select:focus {
+  border-color: var(--text-faint);
+}
+
+.checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--step--1);
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.checkbox input {
+  accent-color: var(--team-0);
+  width: 1rem;
+  height: 1rem;
+}
+
+/* ---------- notices ---------- */
+.notice {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--radius-m);
+  border: 1px solid var(--line);
+  background: var(--ink-sunken);
+  font-size: var(--step--1);
+  color: var(--text-muted);
+}
+
+.noticeError {
+  border-color: rgba(229, 100, 79, 0.5);
+  color: #f3b2a6;
+}
+
+.noticeTitle {
+  color: var(--lime);
+  font-weight: 500;
+}
+
+/* ---------- empty state ---------- */
+.empty {
+  display: grid;
+  justify-items: start;
+  gap: 0.6rem;
+  padding: 1.5rem 0.25rem;
+  color: var(--text-muted);
+  max-width: 34rem;
+}
+
+/* ---------- status pill ---------- */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.1rem 0.6rem 0.1rem 0.45rem;
+  border-radius: 999px;
+  font-size: var(--step--1);
+  border: 1px solid var(--line);
+  color: var(--text-muted);
+}
+
+.dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.pill[data-status="running"] {
+  color: var(--ok);
+}
+.pill[data-status="running"] .dot {
+  animation: pulse 1.4s ease-in-out infinite;
+}
+.pill[data-status="finished"] {
+  color: var(--team-0);
+}
+.pill[data-status="error"] {
+  color: var(--bad);
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+/* ---------- team chip ---------- */
+.teamChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: var(--step--1);
+  color: var(--text-muted);
+}
+
+.teamSwatch {
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 2px;
+  transform: rotate(45deg);
+}

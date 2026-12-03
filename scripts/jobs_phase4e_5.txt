@@ -1,0 +1,19 @@
+# Phase 4D: DQN seed 2 (failed to start for lack of RAM)
+dqn_s2 | .venv/Scripts/python.exe -m marl.cli.train --config configs/dqn.yaml --set seed=2 --set torch_threads=1 --set checkpoint.keep_last=1 --set run_name=dqn_s2 --run-dir runs/dqn/main_s2
+# Phase 4E: QMIX, 3 seeds
+qmix_s0 | .venv/Scripts/python.exe -m marl.cli.train --config configs/qmix.yaml --set seed=0 --set torch_threads=1 --set run_name=qmix_s0 --run-dir runs/qmix/main_s0
+qmix_s1 | .venv/Scripts/python.exe -m marl.cli.train --config configs/qmix.yaml --set seed=1 --set torch_threads=1 --set run_name=qmix_s1 --run-dir runs/qmix/main_s1
+qmix_s2 | .venv/Scripts/python.exe -m marl.cli.train --config configs/qmix.yaml --set seed=2 --set torch_threads=1 --set run_name=qmix_s2 --run-dir runs/qmix/main_s2
+# Phase 5: self-play study, 4 conditions x 3 seeds
+sp_vs_random_s0 | .venv/Scripts/python.exe -m marl.cli.train --config configs/selfplay/vs_random.yaml --set seed=0 --set run_name=vs_random_s0 --run-dir runs/selfplay/vs_random_s0
+sp_vs_random_s1 | .venv/Scripts/python.exe -m marl.cli.train --config configs/selfplay/vs_random.yaml --set seed=1 --set run_name=vs_random_s1 --run-dir runs/selfplay/vs_random_s1
+sp_vs_random_s2 | .venv/Scripts/python.exe -m marl.cli.train --config configs/selfplay/vs_random.yaml --set seed=2 --set run_name=vs_random_s2 --run-dir runs/selfplay/vs_random_s2
+sp_vs_heuristic_s0 | .venv/Scripts/python.exe -m marl.cli.train --config configs/selfplay/vs_heuristic.yaml --set seed=0 --set run_name=vs_heuristic_s0 --run-dir runs/selfplay/vs_heuristic_s0
+sp_vs_heuristic_s1 | .venv/Scripts/python.exe -m marl.cli.train --config configs/selfplay/vs_heuristic.yaml --set seed=1 --set run_name=vs_heuristic_s1 --run-dir runs/selfplay/vs_heuristic_s1
+sp_vs_heuristic_s2 | .venv/Scripts/python.exe -m marl.cli.train --config configs/selfplay/vs_heuristic.yaml --set seed=2 --set run_name=vs_heuristic_s2 --run-dir runs/selfplay/vs_heuristic_s2
+sp_selfplay_latest_s0 | .venv/Scripts/python.exe -m marl.cli.train --config configs/selfplay/selfplay_latest.yaml --set seed=0 --set run_name=selfplay_latest_s0 --run-dir runs/selfplay/selfplay_latest_s0
+sp_selfplay_latest_s1 | .venv/Scripts/python.exe -m marl.cli.train --config configs/selfplay/selfplay_latest.yaml --set seed=1 --set run_name=selfplay_latest_s1 --run-dir runs/selfplay/selfplay_latest_s1
+sp_selfplay_latest_s2 | .venv/Scripts/python.exe -m marl.cli.train --config configs/selfplay/selfplay_latest.yaml --set seed=2 --set run_name=selfplay_latest_s2 --run-dir runs/selfplay/selfplay_latest_s2
+sp_pool_uniform_s0 | .venv/Scripts/python.exe -m marl.cli.train --config configs/selfplay/pool_uniform.yaml --set seed=0 --set run_name=pool_uniform_s0 --run-dir runs/selfplay/pool_uniform_s0
+sp_pool_uniform_s1 | .venv/Scripts/python.exe -m marl.cli.train --config configs/selfplay/pool_uniform.yaml --set seed=1 --set run_name=pool_uniform_s1 --run-dir runs/selfplay/pool_uniform_s1
+sp_pool_uniform_s2 | .venv/Scripts/python.exe -m marl.cli.train --config configs/selfplay/pool_uniform.yaml --set seed=2 --set run_name=pool_uniform_s2 --run-dir runs/selfplay/pool_uniform_s2

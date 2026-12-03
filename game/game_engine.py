@@ -52,7 +52,23 @@ class GameEngine:
 
         self.history: list[tuple[int, Action]] = []
 
-    def start_match(self):
+    def start_match(
+        self,
+        seed: int | None = None,
+        starting_player_id: int = 0
+    ):
+
+        # Without arguments this replays the engine's own seed from
+        # player 0, exactly as before. Passing a seed starts a new,
+        # reproducible deal sequence; passing a starting player chooses
+        # who opens the first round (later rounds still rotate).
+        if starting_player_id not in range(4):
+            raise ValueError(
+                "Starting player must be between 0 and 3"
+            )
+
+        if seed is not None:
+            self.seed = seed
 
         self.deck = Deck(seed=self.seed)
 
@@ -64,7 +80,7 @@ class GameEngine:
         self.round_scores = {}
 
         self.round_number = 0
-        self.starting_player_id = 0
+        self.starting_player_id = starting_player_id
 
         self.winner = None
         self.match_over = False

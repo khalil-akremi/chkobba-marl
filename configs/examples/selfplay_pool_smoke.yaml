@@ -1,0 +1,14 @@
+# Controlled self-play smoke test: the MAPPO learner plays one team, the other
+# team is a frozen snapshot drawn from its opponent pool by PFSP (hard) weights.
+algo: mappo
+run_name: selfplay_pool_smoke
+seed: 0
+total_decisions: 6144
+decisions_per_update: 1024
+env: {num_envs: 4}
+model: {hidden: 64, layers: 1, candidate_hidden: 32}
+ppo: {update_epochs: 2, minibatch_size: 256, value_norm: true}
+seats: {sharing: shared, opponent_mix: {pool: 1.0}}
+selfplay: {strategy: pfsp_hard, snapshot_every: 2, max_snapshots: 10, eval_history: 2}
+eval: {every_updates: 3, deals: 3, opponents: [random, greedy]}
+checkpoint: {every_updates: 3, keep_last: 1}

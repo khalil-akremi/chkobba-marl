@@ -1,0 +1,475 @@
+.stack {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+  min-width: 0;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.muted {
+  color: var(--text-muted);
+  font-size: var(--step--1);
+}
+
+.fieldLabel {
+  margin-bottom: 0.3rem;
+  font-size: var(--step--1);
+  color: var(--text-muted);
+}
+
+.fieldError {
+  margin-top: 0.5rem;
+  color: var(--bad);
+  font-size: var(--step--1);
+}
+
+.linkButton {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+  padding: 0.4rem 0.95rem;
+  border-radius: var(--radius-m);
+  background: var(--team-0);
+  color: #2a1c00;
+  font-weight: 550;
+  text-decoration: none;
+}
+
+.linkButton:hover {
+  background: #f2c25a;
+}
+
+.linkQuiet {
+  color: var(--text-muted);
+  font-size: var(--step--1);
+  text-underline-offset: 3px;
+}
+
+.linkQuiet:hover {
+  color: var(--lime);
+}
+
+code {
+  padding: 0.05rem 0.35rem;
+  border-radius: 4px;
+  background: var(--ink-sunken);
+  color: var(--lime);
+  font-size: 0.92em;
+}
+
+/* ---------- live + replay ---------- */
+.liveGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 400px);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.tablePlaceholder {
+  display: grid;
+  place-items: center;
+  min-height: 600px;
+  border-radius: 28px;
+  background: var(--ink-raised);
+  color: var(--text-muted);
+}
+
+.controlBar {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  background: var(--ink-raised);
+}
+
+.lastMove {
+  min-height: 1.5em;
+  color: var(--text);
+  font-size: var(--step--1);
+}
+
+.scrubber {
+  position: relative;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.scrubber input[type="range"] {
+  width: 100%;
+  accent-color: var(--team-0);
+}
+
+.roundTicks {
+  position: relative;
+  height: 6px;
+  margin: 0 8px;
+}
+
+.roundTicks span {
+  position: absolute;
+  top: 0;
+  width: 1px;
+  height: 6px;
+  background: var(--text-faint);
+}
+
+.scrubLabel {
+  color: var(--text-muted);
+  font-size: var(--step--1);
+}
+
+/* ---------- configure ---------- */
+.configGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(320px, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+  margin-top: 1rem;
+}
+
+.seatBoard {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-areas:
+    ".    top    ."
+    "left center right"
+    ".    bottom .";
+  gap: 0.9rem;
+  padding: 1.25rem;
+  border-radius: 28px;
+  background-color: var(--tile);
+  background-size: 64px;
+  box-shadow: inset 0 0 0 6px var(--tile-deep), inset 0 0 0 7px rgba(238, 242, 244, 0.35), inset 0 0 120px rgba(5, 18, 36, 0.55);
+}
+
+.seatEditor {
+  --team: var(--team-0);
+  display: grid;
+  gap: 0.6rem;
+  align-content: start;
+  padding: 0.85rem;
+  border-radius: var(--radius-l);
+  background: rgba(10, 29, 52, 0.9);
+  box-shadow: inset 0 3px 0 var(--team);
+  min-width: 0;
+}
+
+.seatEditor[data-team="1"] {
+  --team: var(--team-1);
+}
+
+.seatEditor[data-side="top"] { grid-area: top; }
+.seatEditor[data-side="bottom"] { grid-area: bottom; }
+.seatEditor[data-side="left"] { grid-area: left; }
+.seatEditor[data-side="right"] { grid-area: right; }
+
+.seatEditorHead {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.seatBadge {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--team);
+  color: #10223a;
+  font-weight: 600;
+}
+
+.seatTitle {
+  color: var(--lime);
+  font-weight: 500;
+}
+
+.seatOptions {
+  display: flex;
+}
+
+.seatSummary {
+  color: var(--text-faint);
+  font-size: 0.75rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.seatBoardCenter {
+  grid-area: center;
+  display: grid;
+  place-content: center;
+  gap: 0.5rem;
+  text-align: center;
+  padding: 0.5rem;
+}
+
+.seatBoardCenter label {
+  justify-content: center;
+  color: var(--lime);
+}
+
+.formGrid {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.formActions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1rem;
+}
+
+.gameList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+}
+
+.gameList li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.9rem;
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.gameList li:first-child {
+  border-top: 0;
+}
+
+.gameListMain {
+  flex: 1 1 14rem;
+  min-width: 0;
+}
+
+.gameMatchup {
+  color: var(--lime);
+}
+
+.versus {
+  margin: 0 0.4em;
+  color: var(--text-faint);
+  font-size: var(--step--1);
+}
+
+.gameListLinks {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: var(--step--1);
+}
+
+.gameListLinks a {
+  color: var(--text-muted);
+  text-underline-offset: 3px;
+}
+
+.gameListLinks a:hover {
+  color: var(--lime);
+}
+
+/* ---------- analysis ---------- */
+.seatSummaries {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 1rem 0;
+}
+
+.seatSummaryCard {
+  --team: var(--team-0);
+  display: grid;
+  gap: 0.2rem;
+  align-content: start;
+  padding: 0.8rem 0.9rem;
+  border-radius: var(--radius-m);
+  background: var(--ink-raised);
+  box-shadow: inset 0 3px 0 var(--team), inset 0 0 0 1px var(--line);
+}
+
+.seatSummaryCard[data-team="1"] {
+  --team: var(--team-1);
+}
+
+.summaryAgent {
+  color: var(--lime);
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.summaryStats {
+  display: grid;
+  gap: 0.15rem;
+  margin: 0.4rem 0 0;
+  font-size: var(--step--1);
+}
+
+.summaryStats div {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.summaryStats dt {
+  color: var(--text-muted);
+}
+
+.summaryStats dd {
+  margin: 0;
+  color: var(--lime);
+}
+
+.analysisGrid {
+  display: grid;
+  grid-template-columns: minmax(280px, 380px) minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.moveList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 70vh;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.moveList button {
+  all: unset;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 2.2em 2.1em 1fr auto;
+  gap: 0.5rem;
+  align-items: baseline;
+  width: 100%;
+  padding: 0.35rem 0.4rem;
+  border-radius: 6px;
+  font-size: var(--step--1);
+  cursor: pointer;
+}
+
+.moveList button:hover {
+  background: rgba(238, 242, 244, 0.05);
+}
+
+.moveList button[aria-pressed="true"] {
+  background: rgba(232, 178, 58, 0.14);
+  box-shadow: inset 2px 0 0 var(--team-0);
+}
+
+.moveList button:focus-visible {
+  outline: 2px solid var(--team-0);
+}
+
+.moveTurn {
+  color: var(--text-faint);
+  text-align: right;
+}
+
+.moveSeat {
+  padding: 0 0.3em;
+  border-radius: 3px;
+  background: var(--team-0);
+  color: #10223a;
+  font-weight: 600;
+  text-align: center;
+}
+
+.moveSeat[data-team="1"] {
+  background: var(--team-1);
+}
+
+.moveText {
+  min-width: 0;
+}
+
+.moveScore {
+  color: var(--text-muted);
+}
+
+.positionNote {
+  margin-bottom: 0.75rem;
+  color: var(--text-muted);
+  font-size: var(--step--1);
+}
+
+/* ---------- tables ---------- */
+.dataTable {
+  width: 100%;
+  margin-top: 1rem;
+  border-collapse: collapse;
+  font-size: var(--step--1);
+}
+
+.dataTable th,
+.dataTable td {
+  padding: 0.45rem 0.5rem;
+  border-top: 1px solid var(--line);
+  text-align: right;
+  vertical-align: top;
+}
+
+.dataTable thead th {
+  border-top: 0;
+  color: var(--text-muted);
+  font-weight: 450;
+}
+
+/* Only the label column is left-aligned. Not :first-child: under a
+   rowspan, a row's first cell is a number column. */
+.dataTable thead th:first-child,
+.dataTable th[scope="row"] {
+  text-align: left;
+}
+
+.dataTable th[scope="row"] {
+  color: var(--lime);
+  font-weight: 450;
+  white-space: nowrap;
+}
+
+.algoSwatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 0.5rem;
+  border-radius: 2px;
+}
+
+@media (max-width: 1100px) {
+  .liveGrid,
+  .configGrid,
+  .analysisGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .seatSummaries {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .seatBoard {
+    grid-template-columns: 1fr;
+    grid-template-areas: "bottom" "right" "top" "left" "center";
+  }
+  .dataTable {
+    display: block;
+    overflow-x: auto;
+  }
+}

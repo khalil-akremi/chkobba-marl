@@ -1,0 +1,44 @@
+# Independent double DQN — see docs/DQN.md.
+# Same budget, environment, network sizes, self-play setup and evaluation as
+# configs/ippo.yaml; one Q-network + target + replay buffer per seat.
+algo: dqn
+run_name: dqn_independent_selfplay
+seed: 0
+device: cpu
+torch_threads: 2
+total_decisions: 2000000
+decisions_per_update: 2048
+env:
+  episode_mode: round
+  reward_scale: 5.0
+  num_envs: 32
+model:
+  hidden: 256
+  layers: 2
+  candidate_hidden: 128
+dqn:
+  learning_rate: 0.00025
+  gamma: 0.99
+  buffer_size: 50000
+  batch_size: 256
+  learning_starts: 5000
+  replay_ratio: 8.0
+  target_update_every: 250
+  tau: 1.0
+  epsilon_start: 1.0
+  epsilon_end: 0.05
+  epsilon_fraction: 0.4
+  max_grad_norm: 10.0
+  double_dqn: true
+  huber_delta: 1.0
+seats:
+  sharing: independent
+  opponent_mix: {self: 1.0}
+eval:
+  every_updates: 100
+  deals: 50
+  opponents: [random, greedy]
+  best_metric: greedy
+checkpoint:
+  every_updates: 100
+  keep_last: 3

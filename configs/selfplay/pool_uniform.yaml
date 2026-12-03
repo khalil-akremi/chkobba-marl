@@ -1,0 +1,18 @@
+# Phase 5, condition D: HISTORICAL POOL — opponents drawn uniformly from all
+# earlier frozen snapshots of the learner (fictitious-self-play style).
+algo: mappo
+seed: 0
+device: cpu
+torch_threads: 1
+total_decisions: 1000000
+decisions_per_update: 8192
+env: {episode_mode: round, reward_scale: 5.0, num_envs: 32}
+model: {hidden: 256, layers: 2, candidate_hidden: 128}
+ppo: {learning_rate: 0.001, anneal_lr: true, gamma: 0.99, gae_lambda: 0.95, clip_coef: 0.2,
+      value_coef: 0.5, entropy_coef: 0.01, max_grad_norm: 0.5, update_epochs: 4,
+      minibatch_size: 1024, value_norm: true}
+eval: {every_updates: 25, deals: 30, opponents: [random, greedy, heuristic], best_metric: greedy}
+checkpoint: {every_updates: 25, keep_last: 1}
+run_name: sp_pool_uniform
+seats: {sharing: shared, opponent_mix: {pool: 1.0}}
+selfplay: {strategy: uniform, snapshot_every: 5, max_snapshots: 50, eval_history: 3}

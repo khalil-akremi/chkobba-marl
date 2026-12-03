@@ -1,0 +1,13 @@
+# QMIX smoke test: one team learner (monotonic mixer over the two partners)
+# against a fixed heuristic team, the stationary setting QMIX assumes.
+algo: qmix
+run_name: qmix_smoke
+seed: 0
+total_decisions: 4096
+decisions_per_update: 512
+env: {num_envs: 4}
+model: {hidden: 64, layers: 1, candidate_hidden: 32}
+qmix: {mixer: qmix, buffer_size: 3000, batch_size: 32, learning_starts: 300, replay_ratio: 2.0, target_update_every: 20}
+seats: {sharing: shared, opponent_mix: {heuristic: 1.0}}
+eval: {every_updates: 4, deals: 3, opponents: [random, greedy]}
+checkpoint: {every_updates: 4, keep_last: 1}

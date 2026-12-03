@@ -1,0 +1,317 @@
+{
+  "runs_dir": "runs",
+  "results_dir": "results",
+  "figures": {
+    "baselines.png": {
+      "pairings": 3,
+      "source": "results\\baselines"
+    },
+    "learning_curves_vs_greedy.png": {
+      "opponent": "greedy",
+      "panels": {
+        "ippo": [
+          {
+            "run": "ippo/main_s0",
+            "points": 7,
+            "matches_per_point": 100,
+            "last_decisions": 1612800,
+            "budget": 2000000
+          },
+          {
+            "run": "ippo/main_s1",
+            "points": 9,
+            "matches_per_point": 100,
+            "last_decisions": 2009088,
+            "budget": 2000000
+          },
+          {
+            "run": "ippo/main_s2",
+            "points": 9,
+            "matches_per_point": 100,
+            "last_decisions": 2009088,
+            "budget": 2000000
+          }
+        ],
+        "mappo": [
+          {
+            "run": "mappo/main_s0",
+            "points": 7,
+            "matches_per_point": 100,
+            "last_decisions": 1612800,
+            "budget": 2000000
+          },
+          {
+            "run": "mappo/main_s1",
+            "points": 7,
+            "matches_per_point": 100,
+            "last_decisions": 1612800,
+            "budget": 2000000
+          },
+          {
+            "run": "mappo/main_s2",
+            "points": 4,
+            "matches_per_point": 100,
+            "last_decisions": 921600,
+            "budget": 2000000
+          }
+        ],
+        "mappo-indep": [
+          {
+            "run": "mappo/indep_s0",
+            "points": 6,
+            "matches_per_point": 100,
+            "last_decisions": 1382400,
+            "budget": 2000000
+          },
+          {
+            "run": "mappo/indep_s1",
+            "points": 8,
+            "matches_per_point": 100,
+            "last_decisions": 1843200,
+            "budget": 2000000
+          },
+          {
+            "run": "mappo/indep_s2",
+            "points": 9,
+            "matches_per_point": 100,
+            "last_decisions": 2009088,
+            "budget": 2000000
+          }
+        ]
+      },
+      "missing": [
+        "dqn",
+        "qmix"
+      ]
+    },
+    "learning_curves_vs_random.png": {
+      "opponent": "random",
+      "panels": {
+        "ippo": [
+          {
+            "run": "ippo/main_s0",
+            "points": 7,
+            "matches_per_point": 100,
+            "last_decisions": 1612800,
+            "budget": 2000000
+          },
+          {
+            "run": "ippo/main_s1",
+            "points": 9,
+            "matches_per_point": 100,
+            "last_decisions": 2009088,
+            "budget": 2000000
+          },
+          {
+            "run": "ippo/main_s2",
+            "points": 9,
+            "matches_per_point": 100,
+            "last_decisions": 2009088,
+            "budget": 2000000
+          }
+        ],
+        "mappo": [
+          {
+            "run": "mappo/main_s0",
+            "points": 7,
+            "matches_per_point": 100,
+            "last_decisions": 1612800,
+            "budget": 2000000
+          },
+          {
+            "run": "mappo/main_s1",
+            "points": 7,
+            "matches_per_point": 100,
+            "last_decisions": 1612800,
+            "budget": 2000000
+          },
+          {
+            "run": "mappo/main_s2",
+            "points": 4,
+            "matches_per_point": 100,
+            "last_decisions": 921600,
+            "budget": 2000000
+          }
+        ],
+        "mappo-indep": [
+          {
+            "run": "mappo/indep_s0",
+            "points": 6,
+            "matches_per_point": 100,
+            "last_decisions": 1382400,
+            "budget": 2000000
+          },
+          {
+            "run": "mappo/indep_s1",
+            "points": 8,
+            "matches_per_point": 100,
+            "last_decisions": 1843200,
+            "budget": 2000000
+          },
+          {
+            "run": "mappo/indep_s2",
+            "points": 9,
+            "matches_per_point": 100,
+            "last_decisions": 2009088,
+            "budget": 2000000
+          }
+        ]
+      },
+      "missing": [
+        "dqn",
+        "qmix"
+      ]
+    },
+    "ppo_diagnostics.png": {
+      "ippo": {
+        "run": "ippo/main_s1",
+        "updates": 218
+      },
+      "mappo": {
+        "run": "mappo/main_s1",
+        "updates": 187
+      },
+      "mappo-indep": {
+        "run": "mappo/indep_s1",
+        "updates": 203
+      }
+    }
+  },
+  "run_progress": [
+    {
+      "run": "ippo/main_s0",
+      "variant": "ippo",
+      "seed": 0,
+      "budget": 2000000,
+      "decisions": 1833984,
+      "hours": 0.76,
+      "evaluations": 7
+    },
+    {
+      "run": "ippo/main_s1",
+      "variant": "ippo",
+      "seed": 1,
+      "budget": 2000000,
+      "decisions": 2009088,
+      "hours": 1.53,
+      "evaluations": 9
+    },
+    {
+      "run": "ippo/main_s2",
+      "variant": "ippo",
+      "seed": 2,
+      "budget": 2000000,
+      "decisions": 2009088,
+      "hours": 1.53,
+      "evaluations": 9
+    },
+    {
+      "run": "mappo/main_s0",
+      "variant": "mappo",
+      "seed": 0,
+      "budget": 2000000,
+      "decisions": 1732608,
+      "hours": 0.89,
+      "evaluations": 7
+    },
+    {
+      "run": "mappo/main_s1",
+      "variant": "mappo",
+      "seed": 1,
+      "budget": 2000000,
+      "decisions": 1723392,
+      "hours": 0.9,
+      "evaluations": 7
+    },
+    {
+      "run": "mappo/main_s2",
+      "variant": "mappo",
+      "seed": 2,
+      "budget": 2000000,
+      "decisions": 1032192,
+      "hours": 0.55,
+      "evaluations": 4
+    },
+    {
+      "run": "mappo/indep_s0",
+      "variant": "mappo-indep",
+      "seed": 0,
+      "budget": 2000000,
+      "decisions": 1502208,
+      "hours": 0.81,
+      "evaluations": 6
+    },
+    {
+      "run": "mappo/indep_s1",
+      "variant": "mappo-indep",
+      "seed": 1,
+      "budget": 2000000,
+      "decisions": 1870848,
+      "hours": 1.69,
+      "evaluations": 8
+    },
+    {
+      "run": "mappo/indep_s2",
+      "variant": "mappo-indep",
+      "seed": 2,
+      "budget": 2000000,
+      "decisions": 2009088,
+      "hours": 1.92,
+      "evaluations": 9
+    },
+    {
+      "run": "dqn/main_s0",
+      "variant": "dqn",
+      "seed": 0,
+      "budget": 2000000,
+      "decisions": 163584,
+      "hours": 0.37,
+      "evaluations": 0
+    },
+    {
+      "run": "dqn/main_s1",
+      "variant": "dqn",
+      "seed": 1,
+      "budget": 2000000,
+      "decisions": 165888,
+      "hours": 0.37,
+      "evaluations": 0
+    },
+    {
+      "run": "dqn/main_s2",
+      "variant": "dqn",
+      "seed": 2,
+      "budget": 2000000,
+      "decisions": 55296,
+      "hours": 0.1,
+      "evaluations": 0
+    },
+    {
+      "run": "qmix/main_s0",
+      "variant": "qmix",
+      "seed": 0,
+      "budget": 2000000,
+      "decisions": 20736,
+      "hours": 0.09,
+      "evaluations": 0
+    },
+    {
+      "run": "qmix/main_s1",
+      "variant": "qmix",
+      "seed": 1,
+      "budget": 2000000,
+      "decisions": 18432,
+      "hours": 0.08,
+      "evaluations": 0
+    },
+    {
+      "run": "qmix/main_s2",
+      "variant": "qmix",
+      "seed": 2,
+      "budget": 2000000,
+      "decisions": 16128,
+      "hours": 0.07,
+      "evaluations": 0
+    }
+  ]
+}
